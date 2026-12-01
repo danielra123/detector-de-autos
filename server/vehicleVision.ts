@@ -34,13 +34,16 @@ export async function identifyVehicleFromImage(imageData: string): Promise<Cloud
         { text: 'Identifica marca, modelo y generación visibles. Devuelve los campos vacíos si no se distinguen con certeza.' },
         { inline_data: { mime_type: 'image/jpeg', data: imageBase64 } },
       ] }],
-      generationConfig: { responseMimeType: 'application/json', responseJsonSchema: schema, maxOutputTokens: 220, temperature: 0.1 },
+      generationConfig: { responseMimeType: 'application/json', responseJsonSchema: schema, maxOutputTokens: 2048, temperature: 0.1 },
     }),
   })
 
-  if (!response.ok) throw new Error(`GEMINI_VISION_${response.status}`)
-  const payload = await response.json() as { candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }> }
-  const outputText = payload.candidates?.[0]?.content?.parts?.find((part) => part.text)?.text
+  if (!response.ok) {
+    console.error('Gemini vision error:', response.status, await response.text().catch(() => ''))
+    throw new Error(`GEMINI_VISION_${response.status}`)
+  }
+  const payload = await response.json() as { candidates?: Array<{ content?: { parts?: Array<{ text?: string; thought?: boolean }> } }> }
+  const outputText = payload.candidates?.[0]?.content?.parts?.find((part) => !part.thought && part.text)?.text
   if (!outputText) return { identified: false, make: null, model: null, generation: null, confidence: 0 }
 
   const result = JSON.parse(outputText) as { make?: string; model?: string; generation?: string; confidence?: number }
