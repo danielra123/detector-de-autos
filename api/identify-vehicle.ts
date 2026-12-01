@@ -1,4 +1,4 @@
-import { identifyVehicleFromImage } from '../server/vehicleVision'
+import { identifyVehicleFromImage } from '../server/vehicleVision.js'
 
 type Request = { method?: string; body?: unknown }
 type Response = { status(code: number): Response; json(value: unknown): void }
@@ -12,6 +12,7 @@ export default async function handler(request: Request, response: Response) {
   try {
     return response.status(200).json(await identifyVehicleFromImage(imageData))
   } catch (error) {
+    console.error('identify-vehicle error:', error)
     const code = error instanceof Error ? error.message : ''
     if (code === 'GEMINI_API_KEY_NOT_CONFIGURED') return response.status(503).json({ error: code })
     return response.status(502).json({ error: 'VEHICLE_IDENTIFICATION_FAILED' })

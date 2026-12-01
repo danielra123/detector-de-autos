@@ -1,7 +1,7 @@
 import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
-import { researchColombianVehicleSpecs } from './server/vehicleSpecResearch';
-import { identifyVehicleFromImage } from './server/vehicleVision';
+import { researchColombianVehicleSpecs } from './server/vehicleSpecResearch.js';
+import { identifyVehicleFromImage } from './server/vehicleVision.js';
 export default defineConfig(({ mode }) => {
     const env = loadEnv(mode, '.', '');
     const runtime = globalThis;

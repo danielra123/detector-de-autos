@@ -1,4 +1,4 @@
-import { researchColombianVehicleSpecs } from '../server/vehicleSpecResearch'
+import { researchColombianVehicleSpecs } from '../server/vehicleSpecResearch.js'
 
 type Request = { method?: string; query: Record<string, string | string[] | undefined> }
 type Response = { status(code: number): Response; json(value: unknown): void }
@@ -14,7 +14,8 @@ export default async function handler(request: Request, response: Response) {
   }
   try {
     return response.status(200).json(await researchColombianVehicleSpecs(make, model, yearValue, displacementValue))
-  } catch {
+  } catch (error) {
+    console.error('vehicle-specs error:', error)
     return response.status(502).json({ error: 'SOURCE_SEARCH_FAILED' })
   }
 }

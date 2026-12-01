@@ -1,4 +1,4 @@
-import { searchColombianVehicleSpecs } from './vehicleSpecSearch';
+import { searchColombianVehicleSpecs } from './vehicleSpecSearch.js';
 const keys = ['power', 'torque', 'acceleration', 'topSpeed', 'gearbox', 'drivetrain', 'length', 'width', 'height', 'wheelbase', 'airbags', 'abs', 'stability'];
 const factSchema = {
     type: 'object',

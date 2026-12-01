@@ -1,4 +1,4 @@
-import { searchColombianVehicleSpecs, type WebSpecSource } from './vehicleSpecSearch'
+import { searchColombianVehicleSpecs, type WebSpecSource } from './vehicleSpecSearch.js'
 
 export type ResearchedFact = { value: string | null; sourceUrl: string | null }
 export type VehicleSpecSummary = {
