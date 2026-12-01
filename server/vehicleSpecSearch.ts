@@ -6,10 +6,13 @@ const OFFICIAL_DOMAINS: Record<string, string[]> = {
   SUBARU: ['subaru.com.co'], SUZUKI: ['suzukiautos.com.co'], TOYOTA: ['toyota.com.co'], VOLKSWAGEN: ['vw.com.co'],
   VOLVO: ['volvocars.com'],
 }
-const SECONDARY_DOMAINS = ['km77.com', 'youtube.com', 'youtu.be', 'autocosmos.com.co', 'autocosmos.com', 'auto-data.net']
+const SECONDARY_DOMAINS = [
+  'km77.com', 'youtube.com', 'youtu.be', 'autocosmos.com.co', 'autocosmos.com', 'auto-data.net',
+  'coches.net', 'motor.es', 'car.info', 'cars-data.com', 'zeperfs.com',
+]
 
 export type VehicleSpecFacts = { power?: string; torque?: string; acceleration?: string }
-export type WebSpecSource = { title: string; url: string; excerpt: string; domain: string; kind: 'fabricante' | 'ficha especializada' | 'video'; facts: VehicleSpecFacts }
+export type WebSpecSource = { title: string; url: string; excerpt: string; domain: string; kind: 'fabricante' | 'ficha especializada' | 'video' | 'otra fuente'; facts: VehicleSpecFacts; evidence: string }
 
 function extractFacts(content: string): VehicleSpecFacts {
   const facts: VehicleSpecFacts = {}
@@ -40,27 +43,35 @@ export async function searchColombianVehicleSpecs(make: string, model: string, y
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
       api_key: apiKey,
-      query: `${make} ${model} ${year ?? ''} ${displacementCc ? `${displacementCc} cc` : ''} Colombia Latinoamérica ficha técnica potencia torque 0-100 dimensiones transmisión fallas comunes problemas recurrentes averías defectos reportados owners problems reliability review`,
+      query: `${make} ${model} ${year ?? ''} ${displacementCc ? `${displacementCc} cc` : ''} ficha técnica especificaciones motor potencia torque transmisión dimensiones seguridad consumo velocidad máxima; technical specifications engine horsepower torque gearbox dimensions safety fuel economy top speed`,
       search_depth: 'basic',
-      max_results: 8,
+      max_results: 12,
       include_domains: domains,
+      include_domains_mode: 'prefer',
+      include_raw_content: 'text',
+      country: 'colombia',
       include_answer: false,
     }),
   })
   if (!response.ok) throw new Error(`VEHICLE_SOURCE_SEARCH_${response.status}`)
-  const payload = await response.json() as { results?: Array<{ title?: string; url?: string; content?: string }> }
+  const payload = await response.json() as { results?: Array<{ title?: string; url?: string; content?: string; raw_content?: string }> }
   const sources = (payload.results ?? []).flatMap((item) => {
     if (!item.url || !item.title || !item.content) return []
     let domain: string
     try { domain = new URL(item.url).hostname } catch { return [] }
-    if (!domains.some((allowed) => domain === allowed || domain.endsWith(`.${allowed}`))) return []
+    const evidence = (item.raw_content?.trim() || item.content.trim()).split(/\s+/).slice(0, 300).join(' ')
     const excerpt = item.content.trim().split(/\s+/).slice(0, 120).join(' ')
-    const kind: WebSpecSource['kind'] = domain === 'youtube.com' || domain.endsWith('.youtube.com') || domain === 'youtu.be'
+    const isVideo = domain === 'youtube.com' || domain.endsWith('.youtube.com') || domain === 'youtu.be'
+    const isOfficial = brandDomains.some((allowed) => domain === allowed || domain.endsWith(`.${allowed}`))
+    const isSpecialist = SECONDARY_DOMAINS.some((allowed) => domain === allowed || domain.endsWith(`.${allowed}`))
+    const kind: WebSpecSource['kind'] = isVideo
       ? 'video'
-      : SECONDARY_DOMAINS.some((allowed) => domain === allowed || domain.endsWith(`.${allowed}`))
+      : isOfficial
+        ? 'fabricante'
+        : isSpecialist
         ? 'ficha especializada'
-        : 'fabricante'
-    return [{ title: item.title, url: item.url, excerpt: excerpt ? `${excerpt}…` : '', domain, kind, facts: extractFacts(item.content) }]
+        : 'otra fuente'
+    return [{ title: item.title, url: item.url, excerpt: excerpt ? `${excerpt}…` : '', domain, kind, facts: extractFacts(evidence), evidence }]
   })
   return { configured: true, sources }
 }

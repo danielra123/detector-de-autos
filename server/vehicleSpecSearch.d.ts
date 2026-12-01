@@ -8,8 +8,9 @@ export type WebSpecSource = {
     url: string;
     excerpt: string;
     domain: string;
-    kind: 'fabricante' | 'ficha especializada' | 'video';
+    kind: 'fabricante' | 'ficha especializada' | 'video' | 'otra fuente';
     facts: VehicleSpecFacts;
+    evidence: string;
 };
 export declare function searchColombianVehicleSpecs(make: string, model: string, year?: number, displacementCc?: number): Promise<{
     configured: boolean;

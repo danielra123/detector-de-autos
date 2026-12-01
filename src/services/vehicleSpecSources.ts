@@ -1,4 +1,4 @@
-export type VehicleSpecSource = { title: string; url: string; excerpt: string; domain: string; kind: 'fabricante' | 'ficha especializada' | 'video'; facts: { power?: string; torque?: string; acceleration?: string } }
+export type VehicleSpecSource = { title: string; url: string; excerpt: string; domain: string; kind: 'fabricante' | 'ficha especializada' | 'video' | 'otra fuente'; facts: { power?: string; torque?: string; acceleration?: string }; evidence?: string }
 export type ResearchedFact = { value: string | null; sourceUrl: string | null }
 export type VehicleSpecSummary = {
   overview: string; engine: string; transmission: string; performance: string; dimensions: string; safety: string; commonFaults: string
