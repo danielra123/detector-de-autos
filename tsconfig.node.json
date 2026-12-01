@@ -1,0 +1,4 @@
+{
+  "compilerOptions": { "composite": true, "skipLibCheck": true, "module": "ESNext", "moduleResolution": "Bundler", "target": "ES2022", "lib": ["ES2022", "DOM"], "types": [] },
+  "include": ["vite.config.ts", "server/vehicleSpecSearch.ts", "server/vehicleSpecResearch.ts", "server/vehicleVision.ts"]
+}
