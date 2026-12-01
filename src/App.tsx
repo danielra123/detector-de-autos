@@ -28,6 +28,7 @@ const COPY = {
     sheetSubtitle: 'Datos reunidos para la referencia seleccionada', sectionEngine: 'Motor', sectionTransmission: 'Transmisión', sectionPerformance: 'Rendimiento', sectionDimensions: 'Dimensiones', sectionSafety: 'Seguridad', engineLine: 'Línea registrada', displacementLabel: 'Cilindraje', power: 'Potencia', torque: 'Torque', topSpeed: 'Velocidad máxima', gearbox: 'Caja', drivetrainLabel: 'Tracción', length: 'Largo', width: 'Ancho', height: 'Alto', wheelbase: 'Distancia entre ejes', airbags: 'Airbags', abs: 'ABS', stability: 'Control de estabilidad', unavailable: 'No encontrado en las fuentes consultadas', searchSources: 'Volver a consultar fuentes', searchingSources: 'Consultando fuentes…', searchNotConfigured: 'La búsqueda web necesita configurar TAVILY_API_KEY en el entorno local o en Vercel.', sourceSearchError: 'No se pudo completar la consulta web. Revisa la conexión e inténtalo de nuevo.', noSources: 'No encontramos resultados en las páginas consultadas para esta marca o referencia.', sourcesTitle: 'Fuentes consultadas', sourcesDisclaimer: 'Las referencias aparecen al final. KM77, videos y otras fichas pueden describir versiones internacionales; algunos datos pueden variar en Colombia.',
     aiSheetTitle: 'Análisis técnico con IA', aiSheetLoading: 'Buscando datos y reportes de fallas…', aiNeedsKey: 'La consulta web requiere TAVILY_API_KEY y el análisis con IA requiere GEMINI_API_KEY en .env.local. Reinicia el servidor después de agregarlas.', aiNotConfigured: 'Falta GEMINI_API_KEY. Las fuentes encontradas se muestran abajo, pero no se puede redactar el análisis con IA todavía.', aiNoSources: 'No encontramos páginas con datos para esta referencia en los sitios consultados.', aiError: 'No se pudo preparar la ficha. Revisa las claves de API y vuelve a consultar.', aiNoEvidence: 'No encontrado en las fuentes consultadas.', commonFaultsTitle: 'Fallas más comunes reportadas', commonFaultsEmpty: 'No aparecieron reportes suficientes en las páginas consultadas.',
     selected: 'REFERENCIA SELECCIONADA', noSpecs: 'Elige una línea para ver la referencia local.', epaLabel: 'Ministerio de Transporte · Colombia', footer: 'HECHO PARA QUIENES AMAN LOS AUTOS',
+    detectedVehiclePrompt: 'Busca tu vehículo encontrado',
   },
   en: {
     language: 'EN', switchLanguage: 'Switch language to Spanish', brand: 'AUTOSCOPE', strap: 'AUTOMOTIVE SCANNER', navScan: 'Scanner', navCatalog: 'Technical sheet', eyebrow: 'AUTOSCOPE · VEHICLE SCANNER',
@@ -44,6 +45,7 @@ const COPY = {
     sheetSubtitle: 'Data gathered for the selected reference', sectionEngine: 'Engine', sectionTransmission: 'Transmission', sectionPerformance: 'Performance', sectionDimensions: 'Dimensions', sectionSafety: 'Safety', engineLine: 'Listed line', displacementLabel: 'Displacement', power: 'Power', torque: 'Torque', topSpeed: 'Top speed', gearbox: 'Gearbox', drivetrainLabel: 'Drivetrain', length: 'Length', width: 'Width', height: 'Height', wheelbase: 'Wheelbase', airbags: 'Airbags', abs: 'ABS', stability: 'Stability control', unavailable: 'Not found in the consulted sources', searchSources: 'Search sources again', searchingSources: 'Searching sources…', searchNotConfigured: 'Web search needs TAVILY_API_KEY configured locally or in Vercel.', sourceSearchError: 'Could not complete the web search. Check the connection and try again.', noSources: 'No results found on the pages searched for this make or reference.', sourcesTitle: 'Sources consulted', sourcesDisclaimer: 'References appear at the end. KM77, videos, and other spec sheets may describe international versions; specifications can vary in Colombia.',
     aiSheetTitle: 'AI technical research', aiSheetLoading: 'Searching for specifications and fault reports…', aiNeedsKey: 'Web search needs TAVILY_API_KEY and AI analysis needs GEMINI_API_KEY in .env.local. Restart the server after adding them.', aiNotConfigured: 'GEMINI_API_KEY is missing. Sources found appear below, but AI analysis cannot be written yet.', aiNoSources: 'No pages with information for this reference were found on the searched sites.', aiError: 'The sheet could not be prepared. Check the API keys and try again.', aiNoEvidence: 'Not found in the consulted sources.', commonFaultsTitle: 'Most common reported faults', commonFaultsEmpty: 'The searched pages did not contain enough fault reports.',
     selected: 'SELECTED REFERENCE', noSpecs: 'Choose a line to view the local reference.', epaLabel: 'Ministry of Transport · Colombia', footer: 'MADE FOR PEOPLE WHO LOVE CARS',
+    detectedVehiclePrompt: 'Look up your detected vehicle',
   },
 } as const
 
@@ -70,6 +72,7 @@ export default function App() {
   const [vehicle, setVehicle] = useState<VehicleRecord | null>(null)
   const [catalogBusy, setCatalogBusy] = useState('years')
   const [catalogError, setCatalogError] = useState(false)
+  const [detectedBanner, setDetectedBanner] = useState<{ id: number; label: string } | null>(null)
   const t = COPY[language]
 
   const frameRef = useRef<number | null>(null)
@@ -93,6 +96,22 @@ export default function App() {
     identificationAttemptedRef.current = false
     detectionStreakRef.current = 2
     setIdentificationStatus('idle')
+  }
+
+  useEffect(() => {
+    if (!detectedBanner) return
+    const timer = window.setTimeout(() => setDetectedBanner(null), 3000)
+    return () => window.clearTimeout(timer)
+  }, [detectedBanner])
+
+  const openCatalogFromDetection = () => {
+    if (identifiedVehicle) {
+      setDetectedBanner({ id: Date.now(), label: `${identifiedVehicle.make} ${identifiedVehicle.model}` })
+    } else if (vehicleDetection) {
+      setDetectedBanner({ id: Date.now(), label: VEHICLE_NAMES[vehicleDetection.category] ?? vehicleDetection.category })
+    }
+    setTab('catalog')
+    window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   useEffect(() => {
@@ -298,6 +317,16 @@ export default function App() {
         <div className="topbar-actions"><span className="connection-indicator"><span /> {t.local}</span><button className="language-button" onClick={toggleLanguage} aria-label={t.switchLanguage}><Globe2 size={15} /><span>{t.language}</span></button></div>
       </header>
 
+      {detectedBanner && (
+        <div className="detected-vehicle-toast" role="status" aria-live="polite" key={detectedBanner.id}>
+          <CarFront size={18} />
+          <div>
+            <span>{t.detectedVehiclePrompt}</span>
+            <strong>{detectedBanner.label}</strong>
+          </div>
+        </div>
+      )}
+
       {tab === 'scan' ? <>
         <section className="camera-page-title" id="inicio"><div><span className="auto-eyebrow"><Sparkles size={13} /> {t.eyebrow}</span><h1>{t.headline1} <span>{t.headline2}</span></h1></div><span className="camera-promise">{t.cameraHint}</span></section>
         <VehicleCamera
@@ -316,7 +345,7 @@ export default function App() {
           onStart={() => void startCamera()}
           onStop={stopCamera}
           onSwitch={() => void startCamera(true)}
-          onOpenCatalog={() => setTab('catalog')}
+          onOpenCatalog={openCatalogFromDetection}
           onToggleCloud={toggleCloudRecognition}
           onRetryIdentification={retryIdentification}
         />
