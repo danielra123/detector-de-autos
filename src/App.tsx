@@ -26,7 +26,7 @@ const COPY = {
     dataSource: 'FUENTE: MINTRANSPORTE COLOMBIA', specs: 'REFERENCIA DE AVALÚO', engine: 'Línea registrada', displacement: 'Cilindraje registrado', cylinders: 'Cilindros', transmission: 'Transmisión', drive: 'Tracción', fuel: 'Combustible', economy: 'Consumo combinado', range: 'Autonomía eléctrica', acceleration: '0–100 km/h', notReported: 'No publicado en esta fuente', notApplicable: 'No aplica',
     performanceNote: 'Esta consulta reproduce datos de una tabla fiscal colombiana; no debe usarse como ficha técnica ni como prueba de que la versión se comercializó en el año elegido. Para una ficha técnica local completa se necesitan datos del fabricante o del importador colombiano.',
     sheetSubtitle: 'Datos reunidos para la referencia seleccionada', sectionEngine: 'Motor', sectionTransmission: 'Transmisión', sectionPerformance: 'Rendimiento', sectionDimensions: 'Dimensiones', sectionSafety: 'Seguridad', engineLine: 'Línea registrada', displacementLabel: 'Cilindraje', power: 'Potencia', torque: 'Torque', topSpeed: 'Velocidad máxima', gearbox: 'Caja', drivetrainLabel: 'Tracción', length: 'Largo', width: 'Ancho', height: 'Alto', wheelbase: 'Distancia entre ejes', airbags: 'Airbags', abs: 'ABS', stability: 'Control de estabilidad', unavailable: 'No encontrado en las fuentes consultadas', searchSources: 'Volver a consultar fuentes', searchingSources: 'Consultando fuentes…', searchNotConfigured: 'La búsqueda web necesita configurar TAVILY_API_KEY en el entorno local o en Vercel.', sourceSearchError: 'No se pudo completar la consulta web. Revisa la conexión e inténtalo de nuevo.', noSources: 'No encontramos resultados en las páginas consultadas para esta marca o referencia.', sourcesTitle: 'Fuentes consultadas', sourcesDisclaimer: 'Las referencias aparecen al final. KM77, videos y otras fichas pueden describir versiones internacionales; algunos datos pueden variar en Colombia.',
-    aiSheetTitle: 'Análisis técnico con IA', aiSheetLoading: 'Buscando datos y reportes de fallas…', aiNeedsKey: 'La consulta web requiere TAVILY_API_KEY y el análisis con IA requiere GEMINI_API_KEY en .env.local. Reinicia el servidor después de agregarlas.', aiNotConfigured: 'Falta GEMINI_API_KEY. Las fuentes encontradas se muestran abajo, pero no se puede redactar el análisis con IA todavía.', aiNoSources: 'No encontramos páginas con datos para esta referencia en los sitios consultados.', aiError: 'No se pudo preparar la ficha. Revisa las claves de API y vuelve a consultar.', aiNoEvidence: 'No encontrado en las fuentes consultadas.', commonFaultsTitle: 'Fallas más comunes reportadas', commonFaultsEmpty: 'No aparecieron reportes suficientes en las páginas consultadas.',
+    aiSheetTitle: 'Análisis técnico con IA', aiSheetLoading: 'Buscando datos y reportes de fallas…', aiNeedsKey: 'La consulta web requiere TAVILY_API_KEY y el análisis con IA requiere GEMINI_API_KEY en .env.local. Reinicia el servidor después de agregarlas.', aiNotConfigured: 'Falta GEMINI_API_KEY. Las fuentes encontradas se muestran abajo, pero no se puede redactar el análisis con IA todavía.', aiNoSources: 'No encontramos páginas con datos para esta referencia en los sitios consultados.', aiError: 'No se pudo preparar la ficha. Revisa las claves de API y vuelve a consultar.', aiNoEvidence: 'Sin datos disponibles en las fuentes consultadas.', commonFaultsTitle: 'Fallas más comunes reportadas', commonFaultsEmpty: 'No aparecieron reportes suficientes en las páginas consultadas.',
     selected: 'REFERENCIA SELECCIONADA', noSpecs: 'Elige una línea para ver la referencia local.', epaLabel: 'Ministerio de Transporte · Colombia', footer: 'HECHO PARA QUIENES AMAN LOS AUTOS',
     detectedVehiclePrompt: 'Busca tu vehículo encontrado',
   },
@@ -43,7 +43,7 @@ const COPY = {
     dataSource: 'SOURCE: COLOMBIA MINISTRY OF TRANSPORT', specs: 'APPRAISAL REFERENCE', engine: 'Listed line', displacement: 'Listed displacement', cylinders: 'Cylinders', transmission: 'Transmission', drive: 'Drivetrain', fuel: 'Fuel', economy: 'Combined economy', range: 'Electric range', acceleration: '0–100 km/h', notReported: 'Not listed in this source', notApplicable: 'Not applicable',
     performanceNote: 'This lookup reproduces a Colombian tax table; it is not a technical sheet or proof that the version was sold in the selected year. A complete local technical sheet needs data from the manufacturer or Colombian importer.',
     sheetSubtitle: 'Data gathered for the selected reference', sectionEngine: 'Engine', sectionTransmission: 'Transmission', sectionPerformance: 'Performance', sectionDimensions: 'Dimensions', sectionSafety: 'Safety', engineLine: 'Listed line', displacementLabel: 'Displacement', power: 'Power', torque: 'Torque', topSpeed: 'Top speed', gearbox: 'Gearbox', drivetrainLabel: 'Drivetrain', length: 'Length', width: 'Width', height: 'Height', wheelbase: 'Wheelbase', airbags: 'Airbags', abs: 'ABS', stability: 'Stability control', unavailable: 'Not found in the consulted sources', searchSources: 'Search sources again', searchingSources: 'Searching sources…', searchNotConfigured: 'Web search needs TAVILY_API_KEY configured locally or in Vercel.', sourceSearchError: 'Could not complete the web search. Check the connection and try again.', noSources: 'No results found on the pages searched for this make or reference.', sourcesTitle: 'Sources consulted', sourcesDisclaimer: 'References appear at the end. KM77, videos, and other spec sheets may describe international versions; specifications can vary in Colombia.',
-    aiSheetTitle: 'AI technical research', aiSheetLoading: 'Searching for specifications and fault reports…', aiNeedsKey: 'Web search needs TAVILY_API_KEY and AI analysis needs GEMINI_API_KEY in .env.local. Restart the server after adding them.', aiNotConfigured: 'GEMINI_API_KEY is missing. Sources found appear below, but AI analysis cannot be written yet.', aiNoSources: 'No pages with information for this reference were found on the searched sites.', aiError: 'The sheet could not be prepared. Check the API keys and try again.', aiNoEvidence: 'Not found in the consulted sources.', commonFaultsTitle: 'Most common reported faults', commonFaultsEmpty: 'The searched pages did not contain enough fault reports.',
+    aiSheetTitle: 'AI technical research', aiSheetLoading: 'Searching for specifications and fault reports…', aiNeedsKey: 'Web search needs TAVILY_API_KEY and AI analysis needs GEMINI_API_KEY in .env.local. Restart the server after adding them.', aiNotConfigured: 'GEMINI_API_KEY is missing. Sources found appear below, but AI analysis cannot be written yet.', aiNoSources: 'No pages with information for this reference were found on the searched sites.', aiError: 'The sheet could not be prepared. Check the API keys and try again.', aiNoEvidence: 'No data available in the consulted sources.', commonFaultsTitle: 'Most common reported faults', commonFaultsEmpty: 'The searched pages did not contain enough fault reports.',
     selected: 'SELECTED REFERENCE', noSpecs: 'Choose a line to view the local reference.', epaLabel: 'Ministry of Transport · Colombia', footer: 'MADE FOR PEOPLE WHO LOVE CARS',
     detectedVehiclePrompt: 'Look up your detected vehicle',
   },
@@ -303,8 +303,17 @@ export default function App() {
       const source = specSources.find((item) => item.facts[key])
       if (source) return <span className="sourced-spec">{source.facts[key]}</span>
     }
-    return t.unavailable
+    return null
   }
+
+  const factRows = (items: Array<[string, keyof NonNullable<typeof specSummary>['facts']]>) => {
+    const rows = items.map(([label, key]) => ({ label, value: sourcedFact(key) })).filter((row) => row.value)
+    return rows.length
+      ? <dl>{rows.map((row) => <div key={row.label}><dt>{row.label}</dt><dd>{row.value}</dd></div>)}</dl>
+      : <p className="section-empty">{t.aiNoEvidence}</p>
+  }
+
+  const hasAiSummary = Boolean(specSummary && (specSummary.overview || specSummary.engine || specSummary.transmission || specSummary.performance || specSummary.dimensions || specSummary.safety || specSummary.commonFaults))
 
   return (
     <main className="auto-shell">
@@ -372,20 +381,20 @@ export default function App() {
             {sourceSearchStatus === 'error' && <p className="source-search-message is-error">{t.aiError}</p>}
             {sourceSearchStatus === 'ready' && !specSources.length && <p className="source-search-message">{t.aiNoSources}</p>}
             {sourceSearchStatus === 'ready' && specSources.length > 0 && !specSummary && <p className="source-search-message">{t.aiNotConfigured}</p>}
-            {specSummary && <section className="ai-technical-summary">
+            {specSummary && hasAiSummary && <section className="ai-technical-summary">
               <div className="ai-summary-heading"><Sparkles size={16} /><h4>{t.aiSheetTitle}</h4></div>
-              <p className="ai-summary-overview">{specSummary.overview}</p>
+              {specSummary.overview && <p className="ai-summary-overview">{specSummary.overview}</p>}
               <div className="ai-summary-sections">
-                {([[t.sectionEngine, specSummary.engine], [t.sectionTransmission, specSummary.transmission], [t.sectionPerformance, specSummary.performance], [t.sectionDimensions, specSummary.dimensions], [t.sectionSafety, specSummary.safety]] as const).map(([title, text]) => <div key={title}><strong>{title}</strong><p>{text || t.aiNoEvidence}</p></div>)}
+                {([[t.sectionEngine, specSummary.engine], [t.sectionTransmission, specSummary.transmission], [t.sectionPerformance, specSummary.performance], [t.sectionDimensions, specSummary.dimensions], [t.sectionSafety, specSummary.safety]] as const).filter(([, text]) => text).map(([title, text]) => <div key={title}><strong>{title}</strong><p>{text}</p></div>)}
               </div>
-              <div className="common-faults-section"><div className="ai-summary-heading"><Wrench size={15} /><h4>{t.commonFaultsTitle}</h4></div><p>{specSummary.commonFaults || t.commonFaultsEmpty}</p></div>
+              {specSummary.commonFaults && <div className="common-faults-section"><div className="ai-summary-heading"><Wrench size={15} /><h4>{t.commonFaultsTitle}</h4></div><p>{specSummary.commonFaults}</p></div>}
             </section>}
             <div className="technical-sections">
-              <section className="technical-section"><h4>{t.sectionEngine}</h4><dl><div><dt>{t.engineLine}</dt><dd>{formatEngine()}</dd></div><div><dt>{t.displacementLabel}</dt><dd>{formatDisplacement()}</dd></div><div><dt>{t.power}</dt><dd>{sourcedFact('power')}</dd></div><div><dt>{t.torque}</dt><dd>{sourcedFact('torque')}</dd></div></dl></section>
-              <section className="technical-section"><h4>{t.sectionTransmission}</h4><dl><div><dt>{t.gearbox}</dt><dd>{sourcedFact('gearbox')}</dd></div><div><dt>{t.drivetrainLabel}</dt><dd>{sourcedFact('drivetrain')}</dd></div></dl></section>
-              <section className="technical-section"><h4>{t.sectionPerformance}</h4><dl><div><dt>{t.acceleration}</dt><dd>{sourcedFact('acceleration')}</dd></div><div><dt>{t.topSpeed}</dt><dd>{sourcedFact('topSpeed')}</dd></div></dl></section>
-              <section className="technical-section"><h4>{t.sectionDimensions}</h4><dl><div><dt>{t.length}</dt><dd>{sourcedFact('length')}</dd></div><div><dt>{t.width}</dt><dd>{sourcedFact('width')}</dd></div><div><dt>{t.height}</dt><dd>{sourcedFact('height')}</dd></div><div><dt>{t.wheelbase}</dt><dd>{sourcedFact('wheelbase')}</dd></div></dl></section>
-              <section className="technical-section"><h4>{t.sectionSafety}</h4><dl><div><dt>{t.airbags}</dt><dd>{sourcedFact('airbags')}</dd></div><div><dt>{t.abs}</dt><dd>{sourcedFact('abs')}</dd></div><div><dt>{t.stability}</dt><dd>{sourcedFact('stability')}</dd></div></dl></section>
+              <section className="technical-section"><h4>{t.sectionEngine}</h4><dl><div><dt>{t.engineLine}</dt><dd>{formatEngine()}</dd></div><div><dt>{t.displacementLabel}</dt><dd>{formatDisplacement()}</dd></div></dl>{factRows([[t.power, 'power'], [t.torque, 'torque']])}</section>
+              <section className="technical-section"><h4>{t.sectionTransmission}</h4>{factRows([[t.gearbox, 'gearbox'], [t.drivetrainLabel, 'drivetrain']])}</section>
+              <section className="technical-section"><h4>{t.sectionPerformance}</h4>{factRows([[t.acceleration, 'acceleration'], [t.topSpeed, 'topSpeed']])}</section>
+              <section className="technical-section"><h4>{t.sectionDimensions}</h4>{factRows([[t.length, 'length'], [t.width, 'width'], [t.height, 'height'], [t.wheelbase, 'wheelbase']])}</section>
+              <section className="technical-section"><h4>{t.sectionSafety}</h4>{factRows([[t.airbags, 'airbags'], [t.abs, 'abs'], [t.stability, 'stability']])}</section>
             </div>
             <div className="spec-source"><ShieldCheck size={14} />{t.performanceNote}</div>
             <div className="spec-source"><Database size={14} />{t.dataSource}<span>·</span>{t.epaLabel}</div>
