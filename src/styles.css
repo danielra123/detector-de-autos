@@ -31,3 +31,4 @@
 .detected-vehicle-toast strong{font-size:15px;font-weight:600;color:var(--white)}
 @keyframes toastIn{from{opacity:0;transform:translate(-50%,-10px)}to{opacity:1;transform:translate(-50%,0)}}
 .technical-section .section-empty{margin:0;padding:9px 10px;border:1px dashed #344139;border-radius:4px;color:#87938b;font-size:10px;line-height:1.5}
+.manual-model-entry .catalog-field input{width:100%;padding:11px;border:1px solid #353d41;border-radius:4px;background:#111517;color:#e2e7e8;font:11px Manrope,Arial,sans-serif;outline:none}.manual-model-entry .catalog-field input:focus{border-color:#accc56}.manual-model-entry .catalog-field input::placeholder{color:#687278}.manual-model-submit{width:100%;margin:5px 0 15px}
