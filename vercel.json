@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/identify-vehicle.ts": {
+      "maxDuration": 60
+    },
+    "api/vehicle-specs.ts": {
+      "maxDuration": 60
+    }
+  }
+}
