@@ -3,6 +3,7 @@ declare module 'lucide-react' {
   type IconProps = SVGProps<SVGSVGElement> & { size?: string | number }
   export const Camera: FC<IconProps>
   export const CameraOff: FC<IconProps>
+  export const ArrowLeft: FC<IconProps>
   export const CarFront: FC<IconProps>
   export const ArrowRight: FC<IconProps>
   export const CircleCheck: FC<IconProps>
