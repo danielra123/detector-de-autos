@@ -27,10 +27,18 @@ export function useVehicleCamera() {
       if (!navigator.mediaDevices?.getUserMedia) throw new Error('CAMERA_UNAVAILABLE')
       const stream = await navigator.mediaDevices.getUserMedia({
         audio: false,
-        video: { facingMode: { ideal: facingRef.current }, width: { ideal: 1920 }, height: { ideal: 1080 } },
+        video: {
+          facingMode: { ideal: facingRef.current },
+          width: { ideal: 960, max: 1280 },
+          height: { ideal: 540, max: 720 },
+          frameRate: { ideal: 24, max: 30 },
+        },
       })
       streamRef.current = stream
       if (!videoRef.current) throw new Error('VIDEO_ELEMENT_UNAVAILABLE')
+      videoRef.current.muted = true
+      videoRef.current.playsInline = true
+      videoRef.current.autoplay = true
       videoRef.current.srcObject = stream
       await videoRef.current.play()
       setStatus('ready')

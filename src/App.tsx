@@ -124,13 +124,17 @@ export default function App() {
       const video = videoRef.current
       if (!video || video.readyState < 2) { frameRef.current = requestAnimationFrame(scanFrame); return }
       const now = performance.now()
-      if (busyRef.current || now - lastFrameRef.current < 500) { frameRef.current = requestAnimationFrame(scanFrame); return }
+      if (busyRef.current || now - lastFrameRef.current < 900) { frameRef.current = requestAnimationFrame(scanFrame); return }
       lastFrameRef.current = now
       busyRef.current = true
       try {
         const detection = await detectVehicleCategory(video)
         if (cancelled) return
-        setVehicleDetection(detection)
+        setVehicleDetection((current) => {
+          if (!detection) return current ? null : current
+          if (current && current.category === detection.category && Math.abs(current.confidence - detection.confidence) < 0.06) return current
+          return detection
+        })
         if (!detection) {
           detectionStreakRef.current = 0
           noVehicleStreakRef.current += 1
