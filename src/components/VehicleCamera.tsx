@@ -19,10 +19,11 @@ type Props = {
   copy: {
     title: string; hint: string; start: string; stop: string; switch: string; starting: string; searching: string
     detected: string; analyzing: string; identified: string; modelPending: string; aim: string; aimText: string; category: string
-    confidence: string; noModel: string; catalog: string; privacy: string; privacyText: string
+    confidence: string; noModel: string; privacy: string; privacyText: string
     allowCamera: string; noCamera: string; cameraError: string; cloudToggle: string; identifyUnknown: string
     identifyError: string; identifyNeedsKey: string; retryIdentify: string; yearsPending: string; generationPending: string
     visualConfidence: string; searchingSpecs: string; specResultsTitle: string; noSpecSources: string; specKeyMissing: string
+    directLookup: string; openDirectLookup: string; manualCatalog: string
   }
   categoryName: string
   onStart: () => void
@@ -30,10 +31,10 @@ type Props = {
   onSwitch: () => void
   onOpenCatalog: () => void
   onToggleCloud: () => void
-  onRetryIdentification: () => void
+  onDirectLookup: () => void
 }
 
-export function VehicleCamera({ videoRef, cameraStatus, cameraError, detection, identification, identificationStatus, cloudEnabled, sources, sourceSearchStatus, detectorLoading, copy, categoryName, onStart, onStop, onSwitch, onOpenCatalog, onToggleCloud, onRetryIdentification }: Props) {
+export function VehicleCamera({ videoRef, cameraStatus, cameraError, detection, identification, identificationStatus, cloudEnabled, sources, sourceSearchStatus, detectorLoading, copy, categoryName, onStart, onStop, onSwitch, onOpenCatalog, onToggleCloud, onDirectLookup }: Props) {
   const status = identificationStatus === 'analyzing' ? copy.analyzing : identification ? copy.identified : cameraStatus === 'starting' ? copy.starting
     : cameraStatus === 'error' ? copy.cameraError
       : cameraStatus === 'ready' && detectorLoading ? copy.analyzing
@@ -79,11 +80,14 @@ export function VehicleCamera({ videoRef, cameraStatus, cameraError, detection, 
             : detection ? <><strong>{categoryName}</strong><p>{copy.confidence}: {Math.round(detection.confidence * 100)}% · {copy.noModel}{identificationStatus === 'analyzing' ? ` ${copy.analyzing}…` : ''}{identificationStatus === 'unknown' ? ` ${copy.identifyUnknown}` : ''}{identificationStatus === 'error' ? ` ${copy.identifyError}` : ''}{identificationStatus === 'needs-key' ? ` ${copy.identifyNeedsKey}` : ''}</p></>
               : <><strong>{copy.modelPending}</strong><p>{copy.noModel}</p></>}
         </div>
-        {detection && cloudEnabled && (identificationStatus === 'error' || identificationStatus === 'needs-key' || identificationStatus === 'unknown')
-          ? <button className="outline-action" onClick={onRetryIdentification}>{copy.retryIdentify}<ArrowRight size={15} /></button>
-          : <button className="outline-action" onClick={onOpenCatalog} disabled={cloudEnabled && identificationStatus === 'analyzing'}>{copy.catalog}<ArrowRight size={15} /></button>}
+        <div className="recognition-actions">
+          <button className="outline-action" onClick={onDirectLookup} disabled={!detection || identificationStatus === 'analyzing' || identificationStatus === 'needs-key'}>
+            {(identificationStatus === 'error' || identificationStatus === 'unknown') && !identification ? copy.retryIdentify : identification ? copy.openDirectLookup : copy.directLookup}<ArrowRight size={15} />
+          </button>
+          <button className="outline-action manual-catalog-action" onClick={onOpenCatalog}>{copy.manualCatalog}<ArrowRight size={15} /></button>
+        </div>
       </div>
-      {identification && <div className="camera-research-results">
+      {identification && sourceSearchStatus !== 'idle' && <div className="camera-research-results">
         <div className="research-results-head"><strong>{copy.specResultsTitle}</strong><span>{sourceSearchStatus === 'loading' ? copy.searchingSpecs : ''}</span></div>
         {sourceSearchStatus === 'unconfigured' && <p>{copy.specKeyMissing}</p>}
         {sourceSearchStatus === 'error' && <p>{copy.identifyError}</p>}

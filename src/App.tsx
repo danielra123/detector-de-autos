@@ -19,8 +19,8 @@ const COPY = {
     headline1: 'Cada vehículo', headline2: 'tiene una historia.', intro: 'Encuadra el vehículo. Confirma su versión. Explora su motor, transmisión y datos de fábrica.', local: 'PROCESAMIENTO LOCAL', scanTitle: 'Identificación visual', scanHint: 'Centra un solo vehículo dentro del marco para obtener una lectura más clara.', cameraReady: 'La cámara está lista', cameraStart: 'Iniciar cámara', cameraStop: 'Detener cámara', flip: 'Cambiar cámara',
     loadingCamera: 'Iniciando cámara', loadingModel: 'Analizando imagen', cameraError: 'No pudimos conectar la cámara', permissionError: 'Permite el acceso a la cámara en el navegador y vuelve a intentarlo.', noCamera: 'No encontramos una cámara disponible.', genericError: 'No se pudo iniciar la cámara. Cierra otras aplicaciones que la estén usando e inténtalo otra vez.',
     aimTitle: 'Encuadra un vehículo', aimText: 'La vista en vivo busca categorías generales: automóvil, camioneta, bus o motocicleta.', classDetected: 'VEHÍCULO DETECTADO', classResult: 'Categoría detectada', score: 'Confianza',
-    modelLimit: 'El detector actual reconoce categorías generales. La identificación de marca, modelo y generación se conecta después de detectar un vehículo.', goCatalog: 'Ver ficha técnica', privacyTitle: 'Procesamiento local + nube opcional', privacyText: 'Solo se envía un recorte del vehículo cuando activas la identificación en nube; el video en vivo no se transmite.',
-    cameraStarting: 'INICIANDO CÁMARA', cameraSearching: 'BUSCANDO VEHÍCULOS', cameraDetected: 'VEHÍCULO DETECTADO', cameraAnalyzing: 'IDENTIFICANDO MARCA Y MODELO', cameraIdentified: 'IDENTIFICACIÓN PROBABLE', modelPending: 'Identificación pendiente', noMakeModel: 'El detector local solo reconoce la categoría general.', cameraHint: 'El marco guía el encuadre y deja despejada la vista del vehículo.', cameraAllow: 'Permite el acceso a la cámara en el navegador.', cameraUnavailable: 'No encontramos una cámara disponible.', cloudToggle: 'Activar identificación en nube (se enviará un recorte del vehículo)', identifyUnknown: 'No pude determinar marca y modelo con suficiente certeza. Prueba otro ángulo y vuelve a intentar.', identifyError: 'No se pudo consultar el reconocedor. Intenta de nuevo.', identifyNeedsKey: 'Falta configurar GEMINI_API_KEY en .env.local o en Vercel.', retryIdentify: 'Reintentar identificación', yearsPending: 'Años comercializados en Colombia: por confirmar', generationPending: 'Generación por confirmar', confidence: 'Confianza visual', searchingSpecs: 'Buscando fuentes automotrices', specResultsTitle: 'Fuentes técnicas consultadas', noSpecSources: 'No encontramos información de esta referencia en los sitios consultados.', specKeyMissing: 'Configura TAVILY_API_KEY para consultar fichas oficiales.',
+    modelLimit: 'El detector actual reconoce categorías generales. La identificación de marca, modelo y generación se conecta después de detectar un vehículo.', goCatalog: 'Ver ficha técnica', privacyTitle: 'Procesamiento local + nube opcional', privacyText: 'Solo se envía un recorte del vehículo cuando activas la identificación en nube o pulsas la búsqueda directa; el video en vivo no se transmite.',
+    cameraStarting: 'INICIANDO CÁMARA', cameraSearching: 'BUSCANDO VEHÍCULOS', cameraDetected: 'VEHÍCULO DETECTADO', cameraAnalyzing: 'IDENTIFICANDO MARCA Y MODELO', cameraIdentified: 'IDENTIFICACIÓN PROBABLE', modelPending: 'Identificación pendiente', noMakeModel: 'El detector local solo reconoce la categoría general.', cameraHint: 'El marco guía el encuadre y deja despejada la vista del vehículo.', cameraAllow: 'Permite el acceso a la cámara en el navegador.', cameraUnavailable: 'No encontramos una cámara disponible.', cloudToggle: 'Activar identificación en nube (se enviará un recorte del vehículo)', identifyUnknown: 'No pude determinar marca y modelo con suficiente certeza. Prueba otro ángulo y vuelve a intentar.', identifyError: 'No se pudo consultar el reconocedor. Intenta de nuevo.', identifyNeedsKey: 'Falta configurar GEMINI_API_KEY en .env.local o en Vercel.', retryIdentify: 'Reintentar identificación', directLookup: 'Identificar foto y buscar ficha', openDirectLookup: 'Consultar ficha directamente', manualCatalog: 'Ingresar datos manualmente', yearsPending: 'Años comercializados en Colombia: por confirmar', generationPending: 'Generación por confirmar', confidence: 'Confianza visual', searchingSpecs: 'Buscando fuentes automotrices', specResultsTitle: 'Fuentes técnicas consultadas', noSpecSources: 'No encontramos información de esta referencia en los sitios consultados.', specKeyMissing: 'Configura TAVILY_API_KEY para consultar fichas oficiales.',
     catalogEyebrow: 'REGISTRO FISCAL COLOMBIANO', catalogTitle: 'Consulta una referencia', catalogIntro: 'Marcas, líneas y cilindrajes que aparecen en la tabla colombiana de avalúos. No es una ficha técnica ni un registro completo de ventas.', coverage: 'Fuente: base gravable vehicular 2027 del Ministerio de Transporte. La tabla no confirma en qué años se vendió cada línea ni publica potencia, torque, transmisión, consumo o aceleración.',
     year: 'Año-modelo (tabla fiscal)', make: 'Marca', model: 'Línea', version: 'Cilindraje', choose: 'Seleccionar', loading: 'Cargando…', loadingYears: 'Cargando años…', loadingMakes: 'Buscando marcas…', loadingModels: 'Buscando líneas…', loadingVersions: 'Buscando motores…', loadingSpecs: 'Cargando referencia…', manualModelOption: 'No aparece · ingresar modelo manualmente', manualModelLabel: 'Modelo o versión', manualModelPlaceholder: 'Ej. Corolla Cross XEi Hybrid', displacementOptional: 'Cilindraje en cc (opcional)', manualSearch: 'Consultar ficha técnica', manualReference: 'Modelo ingresado manualmente', manualSourceNote: 'Modelo ingresado manualmente. Las especificaciones encontradas pueden variar según la versión y el mercado.', cameraSourceNote: 'Identificación visual probable. Confirma la versión: las especificaciones pueden variar por año y mercado.', backToCatalog: 'Volver al catálogo',
     emptyCatalog: 'Selecciona año, marca y línea', emptyCatalogText: 'Se mostrarán los datos que contiene la referencia fiscal.', noVersions: 'No hay referencias para esta selección.', apiError: 'No pudimos cargar las referencias. Inténtalo de nuevo.',
@@ -36,8 +36,8 @@ const COPY = {
     headline1: 'Every vehicle', headline2: 'has a story.', intro: 'Frame the vehicle. Confirm its version. Explore its engine, transmission, and factory data.', local: 'ON-DEVICE PROCESSING', scanTitle: 'Visual identification', scanHint: 'Center one vehicle inside the frame for a clearer reading.', cameraReady: 'Camera is ready', cameraStart: 'Start camera', cameraStop: 'Stop camera', flip: 'Switch camera',
     loadingCamera: 'Starting camera', loadingModel: 'Analyzing image', cameraError: 'We could not connect the camera', permissionError: 'Allow camera access in your browser and try again.', noCamera: 'No camera was found on this device.', genericError: 'The camera could not start. Close other apps using it and try again.',
     aimTitle: 'Frame a vehicle', aimText: 'Live view looks for broad categories: car, truck, bus, or motorcycle.', classDetected: 'VEHICLE DETECTED', classResult: 'Detected category', score: 'Confidence',
-    modelLimit: 'The current detector recognizes broad categories. Make, model, and generation are checked after a vehicle is detected.', goCatalog: 'Open technical sheet', privacyTitle: 'Local processing + optional cloud', privacyText: 'Only a vehicle crop is sent when cloud identification is enabled; the live video stream is never transmitted.',
-    cameraStarting: 'STARTING CAMERA', cameraSearching: 'SEARCHING FOR VEHICLES', cameraDetected: 'VEHICLE DETECTED', cameraAnalyzing: 'IDENTIFYING MAKE AND MODEL', cameraIdentified: 'PROBABLE IDENTIFICATION', modelPending: 'Identification pending', noMakeModel: 'The on-device detector only recognizes a broad category.', cameraHint: 'The frame guides composition while keeping the vehicle clear.', cameraAllow: 'Allow camera access in your browser.', cameraUnavailable: 'No camera was found on this device.', cloudToggle: 'Enable cloud identification (a vehicle crop will be sent)', identifyUnknown: 'I could not determine make and model confidently. Try another angle and retry.', identifyError: 'The identification service could not be reached. Try again.', identifyNeedsKey: 'Configure GEMINI_API_KEY in .env.local or Vercel.', retryIdentify: 'Retry identification', yearsPending: 'Years sold in Colombia: to be confirmed', generationPending: 'Generation to be confirmed', confidence: 'Visual confidence', searchingSpecs: 'Searching official sheets', specResultsTitle: 'Technical sources consulted', noSpecSources: 'No information was found for this reference on the sites searched.', specKeyMissing: 'Configure TAVILY_API_KEY to search official sheets.',
+    modelLimit: 'The current detector recognizes broad categories. Make, model, and generation are checked after a vehicle is detected.', goCatalog: 'Open technical sheet', privacyTitle: 'Local processing + optional cloud', privacyText: 'Only a vehicle crop is sent when cloud identification is enabled or you press direct search; the live video stream is never transmitted.',
+    cameraStarting: 'STARTING CAMERA', cameraSearching: 'SEARCHING FOR VEHICLES', cameraDetected: 'VEHICLE DETECTED', cameraAnalyzing: 'IDENTIFYING MAKE AND MODEL', cameraIdentified: 'PROBABLE IDENTIFICATION', modelPending: 'Identification pending', noMakeModel: 'The on-device detector only recognizes a broad category.', cameraHint: 'The frame guides composition while keeping the vehicle clear.', cameraAllow: 'Allow camera access in your browser.', cameraUnavailable: 'No camera was found on this device.', cloudToggle: 'Enable cloud identification (a vehicle crop will be sent)', identifyUnknown: 'I could not determine make and model confidently. Try another angle and retry.', identifyError: 'The identification service could not be reached. Try again.', identifyNeedsKey: 'Configure GEMINI_API_KEY in .env.local or Vercel.', retryIdentify: 'Retry identification', directLookup: 'Identify photo and search specs', openDirectLookup: 'Open direct lookup', manualCatalog: 'Enter details manually', yearsPending: 'Years sold in Colombia: to be confirmed', generationPending: 'Generation to be confirmed', confidence: 'Visual confidence', searchingSpecs: 'Searching official sheets', specResultsTitle: 'Technical sources consulted', noSpecSources: 'No information was found for this reference on the sites searched.', specKeyMissing: 'Configure TAVILY_API_KEY to search official sheets.',
     catalogEyebrow: 'COLOMBIAN TAX RECORD', catalogTitle: 'Look up a reference', catalogIntro: 'Makes, lines, and displacements listed in Colombia’s vehicle appraisal table. This is not a technical sheet or a complete sales record.', coverage: 'Source: Colombia Ministry of Transport 2027 taxable-base table. It does not confirm which years each line was sold or list horsepower, torque, transmission, economy, or acceleration.',
     year: 'Model year (tax table)', make: 'Make', model: 'Line', version: 'Displacement', choose: 'Select', loading: 'Loading…', loadingYears: 'Loading years…', loadingMakes: 'Finding makes…', loadingModels: 'Finding lines…', loadingVersions: 'Finding displacements…', loadingSpecs: 'Loading reference…', manualModelOption: 'Not listed · enter a model manually', manualModelLabel: 'Model or trim', manualModelPlaceholder: 'e.g. Corolla Cross XEi Hybrid', displacementOptional: 'Displacement in cc (optional)', manualSearch: 'Search technical sheet', manualReference: 'Model entered manually', manualSourceNote: 'Model entered manually. Specifications found may vary by trim and market.', cameraSourceNote: 'Probable visual identification. Confirm the trim: specifications may vary by year and market.', backToCatalog: 'Back to catalog',
     emptyCatalog: 'Select a year, make, and line', emptyCatalogText: 'The fields available in the tax reference will appear here.', noVersions: 'No references are listed for this selection.', apiError: 'We could not load the references. Try again.',
@@ -86,6 +86,7 @@ export default function App() {
   const detectionStreakRef = useRef(0)
   const noVehicleStreakRef = useRef(0)
   const identificationAttemptedRef = useRef(false)
+  const directLookupRequestedRef = useRef(false)
 
   const toggleCloudRecognition = () => {
     const enabled = !cloudRecognitionRef.current
@@ -95,41 +96,58 @@ export default function App() {
     if (!enabled && identificationStatus !== 'identified') setIdentificationStatus('idle')
   }
 
-  const retryIdentification = () => {
-    if (!cloudRecognitionRef.current || !vehicleDetection) return
-    identificationAttemptedRef.current = false
-    detectionStreakRef.current = 2
-    setIdentificationStatus('idle')
-  }
-
   useEffect(() => {
     if (!detectedBanner) return
     const timer = window.setTimeout(() => setDetectedBanner(null), 3000)
     return () => window.clearTimeout(timer)
   }, [detectedBanner])
 
-  const openCatalogFromDetection = () => {
-    if (identifiedVehicle) {
-      const selected: VehicleRecord = {
-        id: -2,
-        year: identifiedVehicle.commercialYearsInColombia?.[0] ?? 0,
-        make: identifiedVehicle.make,
-        model: identifiedVehicle.model,
-        generation: identifiedVehicle.generation ?? undefined,
-        colombianSource: 'Identificación visual; ficha consultada en fuentes web',
-      }
-      setVehicle(selected)
-      setVariant('camera')
-      setDirectCameraLookup(true)
-      setDetectedBanner({ id: Date.now(), label: `${identifiedVehicle.make} ${identifiedVehicle.model}` })
-    } else if (vehicleDetection) {
-      setDirectCameraLookup(false)
-      setDetectedBanner({ id: Date.now(), label: VEHICLE_NAMES[vehicleDetection.category] ?? vehicleDetection.category })
+  function showDirectLookupForVehicle(identified: VehicleIdentification, searchNow = false) {
+    const selected: VehicleRecord = {
+      id: -2,
+      year: identified.commercialYearsInColombia?.[0] ?? 0,
+      make: identified.make,
+      model: identified.model,
+      generation: identified.generation ?? undefined,
+      colombianSource: 'Identificación visual; ficha consultada en fuentes web',
     }
+    setVehicle(selected)
+    setVariant('camera')
+    setDirectCameraLookup(true)
+    setDetectedBanner({ id: Date.now(), label: `${identified.make} ${identified.model}` })
     setTab('catalog')
-    if (identifiedVehicle && (sourceSearchStatus === 'idle' || sourceSearchStatus === 'error')) {
-      const queryModel = [identifiedVehicle.model, identifiedVehicle.generation].filter(Boolean).join(' ')
-      void searchSpecSources({ id: -2, year: identifiedVehicle.commercialYearsInColombia?.[0] ?? 0, make: identifiedVehicle.make, model: identifiedVehicle.model, generation: identifiedVehicle.generation ?? undefined, colombianSource: 'Identificación visual' }, queryModel)
+    if (searchNow) {
+      const queryModel = [identified.model, identified.generation].filter(Boolean).join(' ')
+      void searchSpecSources(selected, queryModel)
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  const startDirectLookup = () => {
+    if (identifiedVehicle) {
+      showDirectLookupForVehicle(identifiedVehicle, true)
+      return
+    }
+    if (!vehicleDetection) return
+    directLookupRequestedRef.current = true
+    cloudRecognitionRef.current = true
+    setCloudRecognitionEnabled(true)
+    identificationAttemptedRef.current = false
+    detectionStreakRef.current = 2
+    setIdentificationStatus('analyzing')
+  }
+
+  const openManualCatalog = () => {
+    directLookupRequestedRef.current = false
+    setDirectCameraLookup(false)
+    setVehicle(null)
+    setVariant('')
+    setSpecSources([])
+    setSpecSummary(null)
+    setSourceSearchStatus('idle')
+    setTab('catalog')
+    if (vehicleDetection && !identifiedVehicle) {
+      setDetectedBanner({ id: Date.now(), label: VEHICLE_NAMES[vehicleDetection.category] ?? vehicleDetection.category })
     }
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
@@ -156,6 +174,7 @@ export default function App() {
           detectionStreakRef.current = 0
           noVehicleStreakRef.current += 1
           if (noVehicleStreakRef.current >= 3) {
+            directLookupRequestedRef.current = false
             identificationAttemptedRef.current = false
             setIdentifiedVehicle(null)
             setIdentificationStatus('idle')
@@ -175,29 +194,26 @@ export default function App() {
                 const result = await vehicleIdentificationService.identify(imageData)
                 if (cancelled) return
                 if (!result) {
+                  directLookupRequestedRef.current = false
                   setIdentifiedVehicle(null)
                   setIdentificationStatus('unknown')
                   setSpecSources([])
                   setSpecSummary(null)
+                  setSourceSearchStatus('idle')
                   return
                 }
                 setIdentifiedVehicle(result)
                 setIdentificationStatus('identified')
-                setSourceSearchStatus('loading')
                 setSpecSources([])
                 setSpecSummary(null)
-                try {
-                  const queryModel = [result.model, result.generation].filter(Boolean).join(' ')
-                  const sourceResults = await findVehicleSpecSources(result.make, queryModel)
-                  if (cancelled) return
-                  setSpecSources(sourceResults.sources)
-                  setSpecSummary(sourceResults.summary)
-                  setSourceSearchStatus(sourceResults.configured ? 'ready' : 'unconfigured')
-                } catch {
-                  if (!cancelled) setSourceSearchStatus('error')
+                setSourceSearchStatus('idle')
+                if (directLookupRequestedRef.current) {
+                  directLookupRequestedRef.current = false
+                  showDirectLookupForVehicle(result, true)
                 }
               } catch (error) {
                 if (cancelled) return
+                directLookupRequestedRef.current = false
                 const code = error instanceof Error ? error.message : ''
                 setIdentificationStatus(code === 'GEMINI_API_KEY_NOT_CONFIGURED' ? 'needs-key' : 'error')
               }
@@ -306,7 +322,7 @@ export default function App() {
     }
   }
 
-  const returnToCatalogBrowser = () => {
+  function returnToCatalogBrowser() {
     if (directCameraLookup) {
       setDirectCameraLookup(false)
       setVehicle(null)
@@ -419,13 +435,13 @@ export default function App() {
           cloudEnabled={cloudRecognitionEnabled}
           sources={specSources}
           sourceSearchStatus={sourceSearchStatus}
-          copy={{ title: t.scanTitle, hint: t.cameraHint, start: t.cameraStart, stop: t.cameraStop, switch: t.flip, starting: t.cameraStarting, searching: t.cameraSearching, detected: t.cameraDetected, analyzing: t.cameraAnalyzing, identified: t.cameraIdentified, modelPending: t.modelPending, aim: t.aimTitle, aimText: t.aimText, category: t.classResult, confidence: t.score, noModel: t.noMakeModel, catalog: t.goCatalog, privacy: t.privacyTitle, privacyText: t.privacyText, allowCamera: t.cameraAllow, noCamera: t.cameraUnavailable, cameraError: t.cameraError, cloudToggle: t.cloudToggle, identifyUnknown: t.identifyUnknown, identifyError: t.identifyError, identifyNeedsKey: t.identifyNeedsKey, retryIdentify: t.retryIdentify, yearsPending: t.yearsPending, generationPending: t.generationPending, visualConfidence: t.confidence, searchingSpecs: t.searchingSpecs, specResultsTitle: t.specResultsTitle, noSpecSources: t.noSpecSources, specKeyMissing: t.specKeyMissing }}
+          copy={{ title: t.scanTitle, hint: t.cameraHint, start: t.cameraStart, stop: t.cameraStop, switch: t.flip, starting: t.cameraStarting, searching: t.cameraSearching, detected: t.cameraDetected, analyzing: t.cameraAnalyzing, identified: t.cameraIdentified, modelPending: t.modelPending, aim: t.aimTitle, aimText: t.aimText, category: t.classResult, confidence: t.score, noModel: t.noMakeModel, privacy: t.privacyTitle, privacyText: t.privacyText, allowCamera: t.cameraAllow, noCamera: t.cameraUnavailable, cameraError: t.cameraError, cloudToggle: t.cloudToggle, identifyUnknown: t.identifyUnknown, identifyError: t.identifyError, identifyNeedsKey: t.identifyNeedsKey, retryIdentify: t.retryIdentify, yearsPending: t.yearsPending, generationPending: t.generationPending, visualConfidence: t.confidence, searchingSpecs: t.searchingSpecs, specResultsTitle: t.specResultsTitle, noSpecSources: t.noSpecSources, specKeyMissing: t.specKeyMissing, directLookup: t.directLookup, openDirectLookup: t.openDirectLookup, manualCatalog: t.manualCatalog }}
           onStart={() => void startCamera()}
           onStop={stopCamera}
           onSwitch={() => void startCamera(true)}
-          onOpenCatalog={openCatalogFromDetection}
+          onOpenCatalog={openManualCatalog}
           onToggleCloud={toggleCloudRecognition}
-          onRetryIdentification={retryIdentification}
+          onDirectLookup={startDirectLookup}
         />
       </> : <section className={`catalog-layout${directCameraLookup ? ' direct-lookup' : ''}`}>
         {!directCameraLookup && <div className="catalog-sidebar">
