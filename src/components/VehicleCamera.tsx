@@ -81,7 +81,7 @@ export function VehicleCamera({ videoRef, cameraStatus, cameraError, detection, 
         </div>
         {detection && cloudEnabled && (identificationStatus === 'error' || identificationStatus === 'needs-key' || identificationStatus === 'unknown')
           ? <button className="outline-action" onClick={onRetryIdentification}>{copy.retryIdentify}<ArrowRight size={15} /></button>
-          : <button className="outline-action" onClick={onOpenCatalog}>{copy.catalog}<ArrowRight size={15} /></button>}
+          : <button className="outline-action" onClick={onOpenCatalog} disabled={cloudEnabled && identificationStatus === 'analyzing'}>{copy.catalog}<ArrowRight size={15} /></button>}
       </div>
       {identification && <div className="camera-research-results">
         <div className="research-results-head"><strong>{copy.specResultsTitle}</strong><span>{sourceSearchStatus === 'loading' ? copy.searchingSpecs : ''}</span></div>

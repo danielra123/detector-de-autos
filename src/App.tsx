@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { CarFront, ChevronDown, Database, ExternalLink, Globe2, Info, LoaderCircle, ScanLine, ShieldCheck, Sparkles, Wrench } from 'lucide-react'
+import { ArrowLeft, CarFront, ChevronDown, Database, ExternalLink, Globe2, Info, LoaderCircle, ScanLine, ShieldCheck, Sparkles, Wrench } from 'lucide-react'
 import { VehicleCamera } from './components/VehicleCamera'
 import { useVehicleCamera } from './hooks/useVehicleCamera'
 import { detectVehicleCategory, loadVehicleDetector, type VehicleCategoryDetection } from './services/vehicleDetection'
@@ -22,7 +22,7 @@ const COPY = {
     modelLimit: 'El detector actual reconoce categorías generales. La identificación de marca, modelo y generación se conecta después de detectar un vehículo.', goCatalog: 'Ver ficha técnica', privacyTitle: 'Procesamiento local + nube opcional', privacyText: 'Solo se envía un recorte del vehículo cuando activas la identificación en nube; el video en vivo no se transmite.',
     cameraStarting: 'INICIANDO CÁMARA', cameraSearching: 'BUSCANDO VEHÍCULOS', cameraDetected: 'VEHÍCULO DETECTADO', cameraAnalyzing: 'IDENTIFICANDO MARCA Y MODELO', cameraIdentified: 'IDENTIFICACIÓN PROBABLE', modelPending: 'Identificación pendiente', noMakeModel: 'El detector local solo reconoce la categoría general.', cameraHint: 'El marco guía el encuadre y deja despejada la vista del vehículo.', cameraAllow: 'Permite el acceso a la cámara en el navegador.', cameraUnavailable: 'No encontramos una cámara disponible.', cloudToggle: 'Activar identificación en nube (se enviará un recorte del vehículo)', identifyUnknown: 'No pude determinar marca y modelo con suficiente certeza. Prueba otro ángulo y vuelve a intentar.', identifyError: 'No se pudo consultar el reconocedor. Intenta de nuevo.', identifyNeedsKey: 'Falta configurar GEMINI_API_KEY en .env.local o en Vercel.', retryIdentify: 'Reintentar identificación', yearsPending: 'Años comercializados en Colombia: por confirmar', generationPending: 'Generación por confirmar', confidence: 'Confianza visual', searchingSpecs: 'Buscando fuentes automotrices', specResultsTitle: 'Fuentes técnicas consultadas', noSpecSources: 'No encontramos información de esta referencia en los sitios consultados.', specKeyMissing: 'Configura TAVILY_API_KEY para consultar fichas oficiales.',
     catalogEyebrow: 'REGISTRO FISCAL COLOMBIANO', catalogTitle: 'Consulta una referencia', catalogIntro: 'Marcas, líneas y cilindrajes que aparecen en la tabla colombiana de avalúos. No es una ficha técnica ni un registro completo de ventas.', coverage: 'Fuente: base gravable vehicular 2027 del Ministerio de Transporte. La tabla no confirma en qué años se vendió cada línea ni publica potencia, torque, transmisión, consumo o aceleración.',
-    year: 'Año-modelo (tabla fiscal)', make: 'Marca', model: 'Línea', version: 'Cilindraje', choose: 'Seleccionar', loading: 'Cargando…', loadingYears: 'Cargando años…', loadingMakes: 'Buscando marcas…', loadingModels: 'Buscando líneas…', loadingVersions: 'Buscando motores…', loadingSpecs: 'Cargando referencia…', manualModelOption: 'No aparece · ingresar modelo manualmente', manualModelLabel: 'Modelo o versión', manualModelPlaceholder: 'Ej. Corolla Cross XEi Hybrid', displacementOptional: 'Cilindraje en cc (opcional)', manualSearch: 'Consultar ficha técnica', manualReference: 'Modelo ingresado manualmente', manualSourceNote: 'Modelo ingresado manualmente. Las especificaciones encontradas pueden variar según la versión y el mercado.',
+    year: 'Año-modelo (tabla fiscal)', make: 'Marca', model: 'Línea', version: 'Cilindraje', choose: 'Seleccionar', loading: 'Cargando…', loadingYears: 'Cargando años…', loadingMakes: 'Buscando marcas…', loadingModels: 'Buscando líneas…', loadingVersions: 'Buscando motores…', loadingSpecs: 'Cargando referencia…', manualModelOption: 'No aparece · ingresar modelo manualmente', manualModelLabel: 'Modelo o versión', manualModelPlaceholder: 'Ej. Corolla Cross XEi Hybrid', displacementOptional: 'Cilindraje en cc (opcional)', manualSearch: 'Consultar ficha técnica', manualReference: 'Modelo ingresado manualmente', manualSourceNote: 'Modelo ingresado manualmente. Las especificaciones encontradas pueden variar según la versión y el mercado.', cameraSourceNote: 'Identificación visual probable. Confirma la versión: las especificaciones pueden variar por año y mercado.', backToCatalog: 'Volver al catálogo',
     emptyCatalog: 'Selecciona año, marca y línea', emptyCatalogText: 'Se mostrarán los datos que contiene la referencia fiscal.', noVersions: 'No hay referencias para esta selección.', apiError: 'No pudimos cargar las referencias. Inténtalo de nuevo.',
     dataSource: 'FUENTE: MINTRANSPORTE COLOMBIA', specs: 'REFERENCIA DE AVALÚO', engine: 'Línea registrada', displacement: 'Cilindraje registrado', cylinders: 'Cilindros', transmission: 'Transmisión', drive: 'Tracción', fuel: 'Combustible', economy: 'Consumo combinado', range: 'Autonomía eléctrica', acceleration: '0–100 km/h', notReported: 'No publicado en esta fuente', notApplicable: 'No aplica',
     performanceNote: 'Esta consulta reproduce datos de una tabla fiscal colombiana; no debe usarse como ficha técnica ni como prueba de que la versión se comercializó en el año elegido. Para una ficha técnica local completa se necesitan datos del fabricante o del importador colombiano.',
@@ -39,7 +39,7 @@ const COPY = {
     modelLimit: 'The current detector recognizes broad categories. Make, model, and generation are checked after a vehicle is detected.', goCatalog: 'Open technical sheet', privacyTitle: 'Local processing + optional cloud', privacyText: 'Only a vehicle crop is sent when cloud identification is enabled; the live video stream is never transmitted.',
     cameraStarting: 'STARTING CAMERA', cameraSearching: 'SEARCHING FOR VEHICLES', cameraDetected: 'VEHICLE DETECTED', cameraAnalyzing: 'IDENTIFYING MAKE AND MODEL', cameraIdentified: 'PROBABLE IDENTIFICATION', modelPending: 'Identification pending', noMakeModel: 'The on-device detector only recognizes a broad category.', cameraHint: 'The frame guides composition while keeping the vehicle clear.', cameraAllow: 'Allow camera access in your browser.', cameraUnavailable: 'No camera was found on this device.', cloudToggle: 'Enable cloud identification (a vehicle crop will be sent)', identifyUnknown: 'I could not determine make and model confidently. Try another angle and retry.', identifyError: 'The identification service could not be reached. Try again.', identifyNeedsKey: 'Configure GEMINI_API_KEY in .env.local or Vercel.', retryIdentify: 'Retry identification', yearsPending: 'Years sold in Colombia: to be confirmed', generationPending: 'Generation to be confirmed', confidence: 'Visual confidence', searchingSpecs: 'Searching official sheets', specResultsTitle: 'Technical sources consulted', noSpecSources: 'No information was found for this reference on the sites searched.', specKeyMissing: 'Configure TAVILY_API_KEY to search official sheets.',
     catalogEyebrow: 'COLOMBIAN TAX RECORD', catalogTitle: 'Look up a reference', catalogIntro: 'Makes, lines, and displacements listed in Colombia’s vehicle appraisal table. This is not a technical sheet or a complete sales record.', coverage: 'Source: Colombia Ministry of Transport 2027 taxable-base table. It does not confirm which years each line was sold or list horsepower, torque, transmission, economy, or acceleration.',
-    year: 'Model year (tax table)', make: 'Make', model: 'Line', version: 'Displacement', choose: 'Select', loading: 'Loading…', loadingYears: 'Loading years…', loadingMakes: 'Finding makes…', loadingModels: 'Finding lines…', loadingVersions: 'Finding displacements…', loadingSpecs: 'Loading reference…', manualModelOption: 'Not listed · enter a model manually', manualModelLabel: 'Model or trim', manualModelPlaceholder: 'e.g. Corolla Cross XEi Hybrid', displacementOptional: 'Displacement in cc (optional)', manualSearch: 'Search technical sheet', manualReference: 'Model entered manually', manualSourceNote: 'Model entered manually. Specifications found may vary by trim and market.',
+    year: 'Model year (tax table)', make: 'Make', model: 'Line', version: 'Displacement', choose: 'Select', loading: 'Loading…', loadingYears: 'Loading years…', loadingMakes: 'Finding makes…', loadingModels: 'Finding lines…', loadingVersions: 'Finding displacements…', loadingSpecs: 'Loading reference…', manualModelOption: 'Not listed · enter a model manually', manualModelLabel: 'Model or trim', manualModelPlaceholder: 'e.g. Corolla Cross XEi Hybrid', displacementOptional: 'Displacement in cc (optional)', manualSearch: 'Search technical sheet', manualReference: 'Model entered manually', manualSourceNote: 'Model entered manually. Specifications found may vary by trim and market.', cameraSourceNote: 'Probable visual identification. Confirm the trim: specifications may vary by year and market.', backToCatalog: 'Back to catalog',
     emptyCatalog: 'Select a year, make, and line', emptyCatalogText: 'The fields available in the tax reference will appear here.', noVersions: 'No references are listed for this selection.', apiError: 'We could not load the references. Try again.',
     dataSource: 'SOURCE: COLOMBIA MINISTRY OF TRANSPORT', specs: 'APPRAISAL REFERENCE', engine: 'Listed line', displacement: 'Listed displacement', cylinders: 'Cylinders', transmission: 'Transmission', drive: 'Drivetrain', fuel: 'Fuel', economy: 'Combined economy', range: 'Electric range', acceleration: '0–100 km/h', notReported: 'Not listed in this source', notApplicable: 'Not applicable',
     performanceNote: 'This lookup reproduces a Colombian tax table; it is not a technical sheet or proof that the version was sold in the selected year. A complete local technical sheet needs data from the manufacturer or Colombian importer.',
@@ -73,6 +73,7 @@ export default function App() {
   const [manualDisplacement, setManualDisplacement] = useState('')
   const [variant, setVariant] = useState('')
   const [vehicle, setVehicle] = useState<VehicleRecord | null>(null)
+  const [directCameraLookup, setDirectCameraLookup] = useState(false)
   const [catalogBusy, setCatalogBusy] = useState('years')
   const [catalogError, setCatalogError] = useState(false)
   const [detectedBanner, setDetectedBanner] = useState<{ id: number; label: string } | null>(null)
@@ -109,11 +110,27 @@ export default function App() {
 
   const openCatalogFromDetection = () => {
     if (identifiedVehicle) {
+      const selected: VehicleRecord = {
+        id: -2,
+        year: identifiedVehicle.commercialYearsInColombia?.[0] ?? 0,
+        make: identifiedVehicle.make,
+        model: identifiedVehicle.model,
+        generation: identifiedVehicle.generation ?? undefined,
+        colombianSource: 'Identificación visual; ficha consultada en fuentes web',
+      }
+      setVehicle(selected)
+      setVariant('camera')
+      setDirectCameraLookup(true)
       setDetectedBanner({ id: Date.now(), label: `${identifiedVehicle.make} ${identifiedVehicle.model}` })
     } else if (vehicleDetection) {
+      setDirectCameraLookup(false)
       setDetectedBanner({ id: Date.now(), label: VEHICLE_NAMES[vehicleDetection.category] ?? vehicleDetection.category })
     }
     setTab('catalog')
+    if (identifiedVehicle && (sourceSearchStatus === 'idle' || sourceSearchStatus === 'error')) {
+      const queryModel = [identifiedVehicle.model, identifiedVehicle.generation].filter(Boolean).join(' ')
+      void searchSpecSources({ id: -2, year: identifiedVehicle.commercialYearsInColombia?.[0] ?? 0, make: identifiedVehicle.make, model: identifiedVehicle.model, generation: identifiedVehicle.generation ?? undefined, colombianSource: 'Identificación visual' }, queryModel)
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
@@ -143,6 +160,7 @@ export default function App() {
             setIdentifiedVehicle(null)
             setIdentificationStatus('idle')
             setSpecSources([])
+            setSpecSummary(null)
             setSourceSearchStatus('idle')
           }
         } else {
@@ -159,15 +177,21 @@ export default function App() {
                 if (!result) {
                   setIdentifiedVehicle(null)
                   setIdentificationStatus('unknown')
+                  setSpecSources([])
+                  setSpecSummary(null)
                   return
                 }
                 setIdentifiedVehicle(result)
                 setIdentificationStatus('identified')
                 setSourceSearchStatus('loading')
+                setSpecSources([])
+                setSpecSummary(null)
                 try {
-                  const sourceResults = await findVehicleSpecSources(result.make, result.model)
+                  const queryModel = [result.model, result.generation].filter(Boolean).join(' ')
+                  const sourceResults = await findVehicleSpecSources(result.make, queryModel)
                   if (cancelled) return
                   setSpecSources(sourceResults.sources)
+                  setSpecSummary(sourceResults.summary)
                   setSourceSearchStatus(sourceResults.configured ? 'ready' : 'unconfigured')
                 } catch {
                   if (!cancelled) setSourceSearchStatus('error')
@@ -268,18 +292,30 @@ export default function App() {
     catch { setCatalogError(true); setCatalogBusy('') }
   }
 
-  const searchSpecSources = async (selected: VehicleRecord) => {
+  async function searchSpecSources(selected: VehicleRecord, modelQuery = selected.model) {
     setSourceSearchStatus('loading')
     setSpecSources([])
     setSpecSummary(null)
     try {
-      const result = await findVehicleSpecSources(selected.make, selected.model, selected.year, selected.displ ? Math.round(selected.displ * 1000) : undefined)
+      const result = await findVehicleSpecSources(selected.make, modelQuery, selected.year || undefined, selected.displ ? Math.round(selected.displ * 1000) : undefined)
       setSpecSources(result.sources)
       setSpecSummary(result.summary)
       setSourceSearchStatus(!result.configured ? 'unconfigured' : 'ready')
     } catch {
       setSourceSearchStatus('error')
     }
+  }
+
+  const returnToCatalogBrowser = () => {
+    if (directCameraLookup) {
+      setDirectCameraLookup(false)
+      setVehicle(null)
+      setVariant('')
+      setSpecSources([])
+      setSpecSummary(null)
+      setSourceSearchStatus('idle')
+    }
+    setTab('catalog')
   }
 
   const selectVariant = async (id: string) => {
@@ -354,7 +390,7 @@ export default function App() {
         <a className="auto-brand" href="#inicio" aria-label={t.brand}><span className="brand-emblem"><CarFront size={21} /></span><span>{t.brand}<small>{t.strap}</small></span></a>
         <nav className="auto-nav" aria-label={language === 'es' ? 'Navegación principal' : 'Main navigation'}>
           <button className={tab === 'scan' ? 'active' : ''} onClick={() => setTab('scan')}><ScanLine size={15} />{t.navScan}</button>
-          <button className={tab === 'catalog' ? 'active' : ''} onClick={() => setTab('catalog')}><Database size={15} />{t.navCatalog}</button>
+          <button className={tab === 'catalog' ? 'active' : ''} onClick={returnToCatalogBrowser}><Database size={15} />{t.navCatalog}</button>
         </nav>
         <div className="topbar-actions"><span className="connection-indicator"><span /> {t.local}</span><button className="language-button" onClick={toggleLanguage} aria-label={t.switchLanguage}><Globe2 size={15} /><span>{t.language}</span></button></div>
       </header>
@@ -391,8 +427,8 @@ export default function App() {
           onToggleCloud={toggleCloudRecognition}
           onRetryIdentification={retryIdentification}
         />
-      </> : <section className="catalog-layout">
-        <div className="catalog-sidebar">
+      </> : <section className={`catalog-layout${directCameraLookup ? ' direct-lookup' : ''}`}>
+        {!directCameraLookup && <div className="catalog-sidebar">
           <div className="catalog-title"><div className="aside-icon"><Database size={18} /></div><span className="micro-label">{t.catalogEyebrow}</span></div>
           <h2>{t.catalogTitle}</h2><p className="catalog-intro">{t.catalogIntro}</p>
           <div className="catalog-field"><label htmlFor="year-select">{t.year}</label><div className="select-box"><select id="year-select" value={year} onChange={(event) => void selectYear(event.target.value)} disabled={!years.length || catalogBusy === 'years'}><option value="">{catalogBusy === 'years' ? t.loading : t.choose}</option>{years.map((item) => <option key={item.value} value={item.value}>{item.text}</option>)}</select><ChevronDown size={15} /></div></div>
@@ -407,12 +443,12 @@ export default function App() {
           {catalogError && <p className="catalog-error">{t.apiError}</p>}
           <div className="catalog-coverage"><Info size={15} /><span>{t.coverage}</span></div>
           <a className="source-link" href="https://mintransporte.gov.co/publicaciones/" target="_blank" rel="noreferrer">{t.epaLabel}<ExternalLink size={13} /></a>
-        </div>
+        </div>}
 
         <div className="spec-panel">
           {vehicle ? <>
-            <div className="spec-hero"><div><span className="section-kicker">{t.selected}</span><h2>{vehicle.make} <span>{vehicle.model}</span></h2><p>{t.year}: {vehicle.year} · {variants.find((item) => item.value === variant)?.text ?? (vehicle.id === -1 ? t.manualReference : '')}</p></div><div className="spec-car-icon"><CarFront size={43} /></div></div>
-            <div className="technical-sheet-head"><div><h3>{t.navCatalog}</h3><p>{t.sheetSubtitle}</p></div><button className="source-search-button" onClick={() => void searchSpecSources(vehicle)} disabled={sourceSearchStatus === 'loading'}>{sourceSearchStatus === 'loading' ? <LoaderCircle className="spin" size={16} /> : <ScanLine size={16} />}{sourceSearchStatus === 'loading' ? t.searchingSources : t.searchSources}</button></div>
+            <div className="spec-hero"><div><span className="section-kicker">{t.selected}</span><h2>{vehicle.make} <span>{vehicle.model}</span></h2><p>{vehicle.year ? `${t.year}: ${vehicle.year}` : t.yearsPending} · {vehicle.id === -2 ? vehicle.generation || t.generationPending : variants.find((item) => item.value === variant)?.text ?? (vehicle.id === -1 ? t.manualReference : '')}</p></div><div className="spec-car-icon"><CarFront size={43} /></div></div>
+            <div className="technical-sheet-head"><div><h3>{t.navCatalog}</h3><p>{t.sheetSubtitle}</p></div><div className="technical-sheet-actions">{directCameraLookup && <button className="catalog-back-button" onClick={returnToCatalogBrowser}><ArrowLeft size={15} />{t.backToCatalog}</button>}<button className="source-search-button" onClick={() => void searchSpecSources(vehicle, vehicle.generation ? `${vehicle.model} ${vehicle.generation}` : vehicle.model)} disabled={sourceSearchStatus === 'loading'}>{sourceSearchStatus === 'loading' ? <LoaderCircle className="spin" size={16} /> : <ScanLine size={16} />}{sourceSearchStatus === 'loading' ? t.searchingSources : t.searchSources}</button></div></div>
             {sourceSearchStatus === 'loading' && <div className="ai-sheet-status"><LoaderCircle size={16} className="spin" />{t.aiSheetLoading}</div>}
             {sourceSearchStatus === 'unconfigured' && <p className="source-search-message">{t.aiNeedsKey}</p>}
             {sourceSearchStatus === 'error' && <p className="source-search-message is-error">{t.aiError}</p>}
@@ -426,8 +462,8 @@ export default function App() {
               <section className="technical-section"><h4>{t.sectionDimensions}</h4>{factRows([[t.length, 'length'], [t.width, 'width'], [t.height, 'height'], [t.wheelbase, 'wheelbase']])}</section>
               <section className="technical-section"><h4>{t.sectionSafety}</h4>{factRows([[t.airbags, 'airbags'], [t.abs, 'abs'], [t.stability, 'stability']])}</section>
             </div>
-            <div className="spec-source"><ShieldCheck size={14} />{vehicle.id === -1 ? t.manualSourceNote : t.performanceNote}</div>
-            {vehicle.id !== -1 && <div className="spec-source"><Database size={14} />{t.dataSource}<span>·</span>{t.epaLabel}</div>}
+            <div className="spec-source"><ShieldCheck size={14} />{vehicle.id === -2 ? t.cameraSourceNote : vehicle.id === -1 ? t.manualSourceNote : t.performanceNote}</div>
+            {vehicle.id > 0 && <div className="spec-source"><Database size={14} />{t.dataSource}<span>·</span>{t.epaLabel}</div>}
             {sourceSearchStatus === 'ready' && specSources.length > 0 && <div className="web-sources"><div className="web-sources-head"><h4>{t.sourcesTitle}</h4><p>{t.sourcesDisclaimer}</p></div>{specSources.map((source) => <article className="web-source" key={source.url}><div><strong>{source.title}</strong><span>{source.kind} · {source.domain}</span></div><p>{source.excerpt}</p><a href={source.url} target="_blank" rel="noreferrer">{t.dataSource}<ExternalLink size={13} /></a></article>)}</div>}
           </> : <div className="spec-empty"><div className="empty-car-mark"><CarFront size={40} /></div><span className="section-kicker">{t.dataSource}</span><h2>{catalogBusy === 'vehicle' ? t.loadingSpecs : t.emptyCatalog}</h2><p>{catalogBusy === 'vehicle' ? <LoaderCircle className="spin" size={16} /> : t.emptyCatalogText}</p><div className="empty-spec-lines"><span /><span /><span /><span /></div></div>}
         </div>

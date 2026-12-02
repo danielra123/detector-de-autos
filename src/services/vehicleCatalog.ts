@@ -7,6 +7,7 @@ export type VehicleRecord = {
   year: number
   make: string
   model: string
+  generation?: string
   trany?: string
   cylinders?: number
   displ?: number
